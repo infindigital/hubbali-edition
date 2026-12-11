@@ -61,6 +61,16 @@
     document.documentElement.classList.add("opened");
   }
 
+  // ---- Scroll-down arrow: shown only near the top ----
+  var cue = document.getElementById("scroll-cue");
+  if (cue) {
+    var onScroll = function () {
+      cue.classList.toggle("is-hidden", window.scrollY > 120);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   // ---- Countdown ----
   var box = document.getElementById("countdown");
   var done = document.getElementById("countdown-done");
