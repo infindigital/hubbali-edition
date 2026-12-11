@@ -520,9 +520,11 @@ section + section::before {
 .hero__brand, .intro__brand {
   margin: clamp(6px, 1vw, 12px) 0 0;
   font-family: var(--display); font-weight: 800; color: var(--navy);
-  font-size: clamp(17px, 4.7vw, 35px); line-height: 1.3;
-  letter-spacing: 0.01em; text-transform: uppercase; white-space: nowrap;
+  font-size: clamp(27px, 7.6vw, 52px); line-height: 1.15;
+  letter-spacing: 0.01em; text-transform: uppercase;
 }
+.hero__brand span, .intro__brand span { display: inline-block; white-space: nowrap; }
+.intro__brand { width: max-content; max-width: 90vw; flex: none; }
 html[lang="en"] .intro__seal { display: flex; flex-direction: column; align-items: center; }
 html[lang="en"] .intro__line { align-self: stretch; margin-inline: 15%; width: auto; }
 @media (prefers-reduced-motion: no-preference) {
