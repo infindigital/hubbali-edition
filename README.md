@@ -14,6 +14,7 @@ Deploy by pointing any static host (Vercel, Netlify, GitHub Pages, cPanel) at th
 ## Structure
 
 - `index.html` — all invitation content (Kannada)
+- `english.html` — the same page in English, from the English invitation card
 - `assets/css/style.css` — styles; fonts are self-hosted in `assets/fonts`
 - `assets/js/main.js` — countdown, share button, scroll reveal
 - `assets/event.ics` — "add to calendar" file

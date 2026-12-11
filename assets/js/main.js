@@ -16,7 +16,7 @@
     var on = !music.paused;
     musicBtn.classList.toggle("is-playing", on);
     musicBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    musicBtn.setAttribute("aria-label", on ? "ಸಂಗೀತ ನಿಲ್ಲಿಸಿ / Mute music" : "ಸಂಗೀತ ಆರಂಭಿಸಿ / Play music");
+    musicBtn.setAttribute("aria-label", document.documentElement.lang === "en" ? (on ? "Mute music" : "Play music") : (on ? "ಸಂಗೀತ ನಿಲ್ಲಿಸಿ / Mute music" : "ಸಂಗೀತ ಆರಂಭಿಸಿ / Play music"));
   };
   var playMusic = function () {
     if (!music) return;
@@ -104,10 +104,13 @@
   // ---- Share ----
   var shareBtn = document.getElementById("share");
   if (shareBtn) {
-    var text =
-      "ವಾರ್ತಾಭಾರತಿ — ಉತ್ತರ ಕರ್ನಾಟಕ ಆವೃತ್ತಿ ಲೋಕಾರ್ಪಣೆ\n" +
-      "ಶನಿವಾರ, 19 ಡಿಸೆಂಬರ್ 2026, ಬೆಳಗ್ಗೆ 10:30ಕ್ಕೆ\n" +
-      "ಸ್ಥಳ: ಸವಾಯಿ ಗಂಧರ್ವ ಕಲಾ ಮಂದಿರ, ದೇಶಪಾಂಡೆ ನಗರ, ಹುಬ್ಬಳ್ಳಿ";
+    var text = document.documentElement.lang === "en"
+      ? "Official Launch of VARTHA BHARATI Uttara Karnataka Edition\n" +
+        "Saturday, December 19, 2026 at 10:30 am\n" +
+        "Sawai Gandharwa Kala Mandir, Deshpande Nagar, Hubballi"
+      : "ವಾರ್ತಾಭಾರತಿ — ಉತ್ತರ ಕರ್ನಾಟಕ ಆವೃತ್ತಿ ಲೋಕಾರ್ಪಣೆ\n" +
+        "ಶನಿವಾರ, 19 ಡಿಸೆಂಬರ್ 2026, ಬೆಳಗ್ಗೆ 10:30ಕ್ಕೆ\n" +
+        "ಸ್ಥಳ: ಸವಾಯಿ ಗಂಧರ್ವ ಕಲಾ ಮಂದಿರ, ದೇಶಪಾಂಡೆ ನಗರ, ಹುಬ್ಬಳ್ಳಿ";
     var url = location.href.split("#")[0];
     shareBtn.href = "https://wa.me/?text=" + encodeURIComponent(text + "\n" + url);
     shareBtn.addEventListener("click", function (e) {

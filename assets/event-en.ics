@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Vartha Bharati//Uttara Karnataka Edition Launch//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:uk-edition-launch-20261219-en@varthabharati.in
+DTSTAMP:20261211T000000Z
+DTSTART:20261219T050000Z
+DTEND:20261219T080000Z
+SUMMARY:Official Launch of Vartha Bharati Uttara Karnataka Edition
+LOCATION:Sawai Gandharwa Kala Mandir\, Deshpande Nagar\, Hubballi
+DESCRIPTION:Official launch of the Vartha Bharati Kannada Daily Uttara Karnataka Edition. Saturday\, December 19\, 2026 at 10:30 am.
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Official Launch of Vartha Bharati Uttara Karnataka Edition
+END:VALARM
+END:VEVENT
+END:VCALENDAR
