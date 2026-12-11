@@ -48,14 +48,21 @@
 </script>
 </head>
 <body>
-<!-- Opening animation: doors part to reveal the invitation. Tap or press a key to skip. -->
-<div class="intro" id="intro" aria-hidden="true">
+<!-- Opening: the invitation stays closed until the visitor taps it. -->
+<div class="intro" id="intro" role="button" tabindex="0" aria-label="ಆಮಂತ್ರಣ ತೆರೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ — Tap to open">
   <div class="intro__door intro__door--l"><img src="assets/img/corner.webp" alt=""><img src="assets/img/corner.webp" alt=""></div>
   <div class="intro__door intro__door--r"><img src="assets/img/corner.webp" alt=""><img src="assets/img/corner.webp" alt=""></div>
   <div class="intro__seal">
     <img src="assets/img/masthead.svg" alt="" width="437" height="110">
     <p class="intro__line"></p>
     <p class="intro__text">ಆದರದ ಆಮಂತ್ರಣ</p>
+    <div class="intro__tap">
+      <span class="intro__tap-ring">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.7-2.3L5.3 16a1.6 1.6 0 0 1 2.400-2.100L9 15V9"/></svg>
+      </span>
+      <span class="intro__tap-kn">ತೆರೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ</span>
+      <span class="intro__tap-en">Tap to open</span>
+    </div>
   </div>
 </div>
 
