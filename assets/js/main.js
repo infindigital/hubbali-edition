@@ -6,6 +6,23 @@
   // Saturday, 19 December 2026, 10:30 IST
   var START = new Date("2026-12-19T10:30:00+05:30").getTime();
 
+  // ---- Opening animation: tap / key to skip, then remove ----
+  var intro = document.getElementById("intro");
+  if (intro) {
+    var skip = function () {
+      intro.classList.add("is-skipped");
+      document.documentElement.classList.add("intro-skipped");
+      setTimeout(function () { intro.remove(); }, 800);
+      document.removeEventListener("keydown", skip);
+    };
+    intro.addEventListener("click", skip);
+    document.addEventListener("keydown", skip);
+    setTimeout(function () {
+      document.removeEventListener("keydown", skip);
+      if (intro.parentNode) intro.remove();
+    }, 3700);
+  }
+
   // ---- Countdown ----
   var box = document.getElementById("countdown");
   var done = document.getElementById("countdown-done");
