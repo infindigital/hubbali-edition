@@ -6,12 +6,51 @@
   // Saturday, 19 December 2026, 10:30 IST
   var START = new Date("2026-12-19T10:30:00+05:30").getTime();
 
+  // ---- Background music: starts with the tap that opens the card ----
+  var music = document.getElementById("music");
+  var musicBtn = document.getElementById("music-btn");
+  var VOLUME = 0.4;
+  var fadeTimer;
+  var syncMusicBtn = function () {
+    if (!music || !musicBtn) return;
+    var on = !music.paused;
+    musicBtn.classList.toggle("is-playing", on);
+    musicBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    musicBtn.setAttribute("aria-label", on ? "ಸಂಗೀತ ನಿಲ್ಲಿಸಿ / Mute music" : "ಸಂಗೀತ ಆರಂಭಿಸಿ / Play music");
+  };
+  var playMusic = function () {
+    if (!music) return;
+    clearInterval(fadeTimer);
+    music.volume = 0;
+    var p = music.play();
+    if (p && p.catch) p.catch(function () {});
+    fadeTimer = setInterval(function () {
+      music.volume = Math.min(VOLUME, music.volume + 0.02);
+      if (music.volume >= VOLUME) clearInterval(fadeTimer);
+    }, 80);
+  };
+  if (music && musicBtn) {
+    musicBtn.hidden = false;
+    music.addEventListener("play", syncMusicBtn);
+    music.addEventListener("pause", syncMusicBtn);
+    musicBtn.addEventListener("click", function () {
+      if (music.paused) playMusic(); else { clearInterval(fadeTimer); music.pause(); }
+    });
+    // don't keep playing in a background tab
+    var wasPlaying = false;
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { wasPlaying = !music.paused; music.pause(); }
+      else if (wasPlaying) playMusic();
+    });
+  }
+
   // ---- Opening: stays closed until tapped (or Enter / Space) ----
   var intro = document.getElementById("intro");
   if (intro) {
     var open = function () {
       if (document.documentElement.classList.contains("opened")) return;
       document.documentElement.classList.add("opened");
+      playMusic();
       setTimeout(function () { intro.remove(); }, 1800);
     };
     intro.addEventListener("click", open);
