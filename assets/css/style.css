@@ -358,6 +358,7 @@ section + section::before {
 /* ---------- Welcome / contact ---------- */
 
 .welcome { text-align: center; }
+#welcome .flourish { margin-bottom: 0; }
 .welcome__line { margin: 0; font-family: var(--display); font-weight: 800; line-height: 1.35; }
 .welcome__line--1 { color: var(--navy); font-size: clamp(24px, 3.8vw, 40px); }
 .welcome__line--2 { color: var(--red); font-size: clamp(26px, 4.2vw, 44px); }
