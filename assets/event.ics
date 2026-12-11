@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Vartha Bharati//Uttara Karnataka Edition Launch//KN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:uk-edition-launch-20261219@varthabharati.in
+DTSTAMP:20261211T000000Z
+DTSTART:20261219T050000Z
+DTEND:20261219T080000Z
+SUMMARY:ವಾರ್ತಾಭಾರತಿ — ಉತ್ತರ ಕರ್ನಾಟಕ ಆವೃತ್ತಿ ಲೋಕಾರ್ಪಣೆ
+LOCATION:ಸವಾಯಿ ಗಂಧರ್ವ ಕಲಾ ಮಂದಿರ\, ದೇಶಪಾಂಡೆ ನಗರ\, ಹುಬ್ಬಳ್ಳಿ
+DESCRIPTION:ವಾರ್ತಾಭಾರತಿ ಉತ್ತರ ಕರ್ನಾಟಕ ಆವೃತ್ತಿ ಲೋಕಾರ್ಪಣೆ. ಶನಿವಾರ\, 19 ಡಿಸೆಂಬರ್ 2026\, ಬೆಳಗ್ಗೆ 10:30ಕ್ಕೆ.
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:ವಾರ್ತಾಭಾರತಿ — ಉತ್ತರ ಕರ್ನಾಟಕ ಆವೃತ್ತಿ ಲೋಕಾರ್ಪಣೆ
+END:VALARM
+END:VEVENT
+END:VCALENDAR
